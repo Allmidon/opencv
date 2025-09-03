@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Detección de gestos faciales</title>
+  <style>
+    /* CSS proporcionado insertado aquí */
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      color: white;
+      margin: 0;
+      padding: 20px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #a670e3, #5e0202);
+      box-sizing: border-box;
+    }
+
+    .container {
+      text-align: center;
+      background: rgba(255, 255, 255, 0.1);
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
+    h1 {
+      margin-bottom: 20px;
+      font-size: 2.5em;
+    }
+
+    .video-container {
+      position: relative;
+      width: 640px;
+      height: 480px;
+      margin: 0 auto;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    }
+
+    video, canvas {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+    }
+    
+    video {
+      transform: scaleX(-1); /* Efecto espejo */
+    }
+
+    .counters {
+      display: flex;
+      justify-content: space-around;
+      margin-top: 30px;
+      gap: 20px; /* Añadido para espaciado en pantallas pequeñas */
+    }
+
+    .counter-box {
+      background: rgba(0, 0, 0, 0.3);
+      padding: 15px 30px;
+      border-radius: 10px;
+      width: 150px;
+    }
+
+    .counter-box h2 {
+      margin-top: 0;
+      font-size: 1.2em;
+    }
+
+    .counter-box p {
+      font-size: 2.5em;
+      font-weight: bold;
+      margin-bottom: 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Detección de Gestos Faciales</h1>
+    
+    <div class="video-container">
+      <video id="video" autoplay playsinline></video>
+      <canvas id="canvas"></canvas>
+    </div>
+
+    <div class="counters">
+      <div class="counter-box">
+        <h2>Parpadeos 👁</h2>
+        <p id="contadorOjos">0</p>
+      </div>
+      <div class="counter-box">
+        <h2>Bocas 👄</h2>
+        <p id="contadorBoca">0</p>
+      </div>
+      <div class="counter-box">
+        <h2>Cejas 🤨</h2>
+        <p id="contadorCejas">0</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/face_mesh/face_mesh.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js"></script>
+
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/face_mesh"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils"></script>
+
+
+  <script src="script.js"></script>
+</body>
+</html>
